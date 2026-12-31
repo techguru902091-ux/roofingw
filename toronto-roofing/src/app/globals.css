@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces Variable", "Fraunces", "Georgia", serif;
+  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+
+  /* Ink — deep charcoal scale */
+  --color-ink-950: #07080a;
+  --color-ink-900: #0d0f12;
+  --color-ink-850: #12151a;
+  --color-ink-800: #171b21;
+  --color-ink-700: #20262f;
+  --color-ink-600: #2c343f;
+  --color-ink-500: #3d4654;
+
+  /* Gold — brand accent */
+  --color-gold-200: #f7e3b0;
+  --color-gold-300: #f2cd85;
+  --color-gold-400: #e8b34b;
+  --color-gold-500: #d99a26;
+  --color-gold-600: #b57e1a;
+  --color-gold-700: #8f6214;
+
+  /* Cream — light surfaces / text */
+  --color-cream-50: #faf7f0;
+  --color-cream-100: #f3ecdd;
+  --color-cream-200: #e7dcc4;
+
+  --animate-marquee: marquee 36s linear infinite;
+  --animate-shine: shine 3.5s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 2.4s ease-out infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes shine {
+    to { background-position: 200% center; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(1); opacity: 0.6; }
+    100% { transform: scale(1.9); opacity: 0; }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-ink-950);
+  color: var(--color-cream-50);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-gold-500);
+  color: var(--color-ink-950);
+}
+
+/* Slim, brand-tinted scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--color-ink-900); }
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink-600);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-gold-600); }
+
+/* Gold gradient text */
+.text-gold-gradient {
+  background: linear-gradient(100deg, #f2cd85 0%, #d99a26 45%, #f7e3b0 70%, #b57e1a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Animated shine text (React Bits style) */
+.shine-text {
+  background: linear-gradient(110deg, #f3ecdd 40%, #e8b34b 50%, #f3ecdd 60%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 3.5s linear infinite;
+}
+
+/* Film-grain noise overlay */
+.noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Fine dotted grid used behind sections */
+.dot-grid {
+  background-image: radial-gradient(rgba(243, 236, 221, 0.07) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* Hide number input spinners for phone-ish fields */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
